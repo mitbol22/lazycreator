@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a problem with LazyCreator
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for taking the time to report a bug!"
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      description: Which OS are you running LazyCreator on?
+      placeholder: "macOS 15 / Windows 11"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Which version are you on? (e.g. v1.0.0, or "latest from main")
+      placeholder: "v1.0.0"
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe what you were doing and what went wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: "Numbered steps, e.g. 1. Open the Composer … 2. Click … 3. See the error"
+      placeholder: |
+        1.
+        2.
+        3.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / terminal output
+      description: Paste any error output from the terminal. Please remove any personal data.
+      render: shell

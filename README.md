@@ -86,6 +86,16 @@ bun test                     # run tests
 bun run typecheck            # type-check the backend
 ```
 
+## Feedback & contributing
+
+Found a bug or have an idea? I'd love to hear it.
+
+- **Bug?** [Open a bug report](https://github.com/mitbol22/lazycreator/issues/new?template=bug_report.yml)
+- **Feature idea?** [Request a feature](https://github.com/mitbol22/lazycreator/issues/new?template=feature_request.yml) or start a [discussion](https://github.com/mitbol22/lazycreator/discussions)
+- **Want to contribute?** See [CONTRIBUTING.md](CONTRIBUTING.md)
+
+You can also use the **Give feedback** link inside the app.
+
 ## License
 
 [MIT](LICENSE)

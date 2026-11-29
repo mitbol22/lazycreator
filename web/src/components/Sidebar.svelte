@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { Sparkles } from '@lucide/svelte';
+  import { Sparkles, MessageCircle } from '@lucide/svelte';
   import { NAV_ITEMS } from '../lib/nav';
+  import { FEEDBACK_URL } from '../lib/links';
 
   let { path }: { path: string } = $props();
 </script>
@@ -36,7 +37,10 @@
     {/each}
   </nav>
 
-  <div class="px-5 py-4 border-t border-line text-[11px] text-ink-faint">
-    Local-first · v0.1.0
+  <div class="px-5 py-4 border-t border-line space-y-1.5">
+    <a href={FEEDBACK_URL} target="_blank" class="flex items-center gap-1.5 text-xs text-ink-soft hover:text-ink transition-colors">
+      <MessageCircle class="h-3.5 w-3.5" /> Give feedback
+    </a>
+    <div class="text-[11px] text-ink-faint">Local-first · v0.1.0</div>
   </div>
 </aside>

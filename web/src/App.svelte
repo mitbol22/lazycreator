@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Component } from 'svelte';
-  import { Sparkles } from '@lucide/svelte';
+  import { Sparkles, MessageCircle } from '@lucide/svelte';
+  import { FEEDBACK_URL } from './lib/links';
   import Sidebar from './components/Sidebar.svelte';
   import MobileNav from './components/MobileNav.svelte';
   import Dashboard from './routes/Dashboard.svelte';
@@ -54,6 +55,9 @@
         <Sparkles class="h-4 w-4" />
       </div>
       <div class="text-[15px] font-semibold tracking-tight">LazyCreator</div>
+      <a href={FEEDBACK_URL} target="_blank" class="ml-auto text-ink-faint hover:text-ink transition-colors" title="Give feedback">
+        <MessageCircle class="h-5 w-5" />
+      </a>
     </header>
 
     <main class="flex-1 min-h-0 overflow-y-auto">
