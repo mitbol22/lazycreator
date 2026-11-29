@@ -1,0 +1,25 @@
+{
+  "name": "lazycreator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "start:lan": "bun run src/index.ts --lan",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "bun run src/server/database/migrate.ts",
+    "db:seed": "bun run src/server/database/seed.ts",
+    "build:web": "cd web && bun run build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.23"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "^7.0.2"
+  }
+}
