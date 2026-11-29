@@ -2,61 +2,90 @@
 
 **Create once. Publish everywhere.**
 
-LazyCreator is a local-first web application for drafting, previewing, scheduling, and publishing social media posts across Instagram, Threads, Facebook, TikTok, and X — with all data stored on the user's own computer.
+A local-first app for drafting, scheduling, and manually publishing social media posts — across Instagram, Threads, Facebook, TikTok, and X — right from your own computer. No cloud, no account, no tracking. Your content stays yours.
 
-## Stack
+<p align="center">
+  <img src="docs/screenshot.png" alt="LazyCreator dashboard" width="760" />
+</p>
 
-- **Runtime:** [Bun](https://bun.sh) (TypeScript, SQLite, cron built in)
-- **API:** [Hono](https://hono.dev)
-- **Database:** SQLite via `bun:sqlite` + [Drizzle ORM](https://orm.drizzle.team)
-- **Frontend:** [Svelte 5](https://svelte.dev) + Vite + Tailwind CSS 4
-- **Targets:** Windows + macOS
-- **Publishing:** Manual only — the app prepares content and records results. It never auto-posts or stores account credentials.
+## Why LazyCreator
 
-## Quick start
+- **Local-first** — your database, media, and history live on your computer. Nothing touches a third-party server.
+- **Private** — no account, no cloud, no stored credentials. Manual publishing means there are no API tokens to leak.
+- **Works on your phone** — start it on your laptop and use it from your phone on the same Wi-Fi.
+- **Cross-platform** — macOS and Windows.
+
+## Features
+
+- **Composer** — write one caption, pick your platforms, add per-platform captions with live character limits, and preview how each post looks.
+- **Library** — search, preview, edit, and delete your posts.
+- **Manual publishing** — copy the caption, download the media, open the platform, and record the result.
+- **Scheduling** — schedule posts as reminders; due posts surface for you to finish.
+- **History** — a log of everything you've published and where.
+
+## Tech stack
+
+Bun · Hono · SQLite (Drizzle ORM) · Svelte 5 · Tailwind CSS 4
+
+## Getting started
+
+### One-time setup
 
 ```bash
-bun install          # backend deps
-cd web && bun install && cd ..   # frontend deps
-
-bun run db:generate  # generate SQL migrations from schema
-bun run db:migrate   # apply migrations
-bun run db:seed      # seed supported platforms
-
-bun run build:web    # build the Svelte frontend
-bun run start        # start the app → http://127.0.0.1:3000 (laptop only)
-bun run start:lan    # also reachable from your phone on the same Wi-Fi
+./install.sh      # macOS / Linux
+install.bat       # Windows (double-click)
 ```
 
-Use LazyCreator from your phone: see [docs/USING_ON_PHONE.md](docs/USING_ON_PHONE.md).
+This installs Bun if needed, installs dependencies, creates the database, and builds the interface.
 
-For development with hot reload on both sides:
+### Run it
 
 ```bash
-bun run dev          # backend on :3000 (API)
-cd web && bun run dev  # frontend on :5173 (proxies /api)
+./start.command   # macOS — double-click to start (phone access included)
+start.bat         # Windows — double-click
 ```
 
-## Data location
+Or manually:
 
-Application data lives outside the source tree, in the OS user-data directory:
-
-- **macOS:** `~/Library/Application Support/LazyCreator`
-- **Windows:** `%APPDATA%\LazyCreator`
-
-Override with the `LAZYCREATOR_DATA_DIR` environment variable.
-
-```
-<data-dir>/
-├── database/lazycreator.db
-├── media/{images,videos,thumbnails}/
-├── exports/
-├── logs/
-└── backups/
+```bash
+bun run start      # laptop only
+bun run start:lan  # also reachable from your phone on the same Wi-Fi
 ```
 
-## Status
+Then open **http://127.0.0.1:3000**.
 
-Early foundation. See `docs/ROADMAP.md` for phases. The `spike/` directory is a throwaway validation of the stack and can be deleted once the full app matures.
+### Use it on your phone
 
-See `IDEA.md` for the original architecture proposal.
+Start with `start:lan` (or double-click the launcher) and open the URL printed in the terminal — or shown on the Dashboard. Full guide: [docs/USING_ON_PHONE.md](docs/USING_ON_PHONE.md).
+
+## Manual vs. automatic publishing
+
+LazyCreator is **manual-only by design**. It prepares everything and hands off to you — it never auto-posts and never stores your account credentials. See [docs/SOCIAL_MEDIA_INTEGRATION.md](docs/SOCIAL_MEDIA_INTEGRATION.md).
+
+## Documentation
+
+- [Project brief](docs/PROJECT_BRIEF.md)
+- [Requirements](docs/REQUIREMENTS.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Database design](docs/DATABASE_DESIGN.md)
+- [Local storage](docs/LOCAL_STORAGE.md)
+- [Security](docs/SECURITY.md)
+- [Using on your phone](docs/USING_ON_PHONE.md)
+- [Roadmap](docs/ROADMAP.md)
+
+## Development
+
+```bash
+bun install                  # backend dependencies
+cd web && bun install && cd ..  # frontend dependencies
+bun run db:migrate           # apply migrations
+bun run db:seed              # seed platforms
+bun run dev                  # backend with hot reload
+cd web && bun run dev        # frontend dev server (proxies /api)
+bun test                     # run tests
+bun run typecheck            # type-check the backend
+```
+
+## License
+
+[MIT](LICENSE)

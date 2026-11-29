@@ -11,7 +11,8 @@
     "db:migrate": "bun run src/server/database/migrate.ts",
     "db:seed": "bun run src/server/database/seed.ts",
     "build:web": "cd web && bun run build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
   },
   "dependencies": {
     "drizzle-orm": "^0.45.4",
